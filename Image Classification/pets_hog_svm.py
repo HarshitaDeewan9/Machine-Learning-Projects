@@ -65,6 +65,31 @@ print("\nAccuracy:", accuracy_score(y_val, y_pred))
 print("\nClassification Report:\n")
 print(classification_report(y_val, y_pred, target_names=["Cat", "Dog"]))
 
+import json
+from datetime import datetime
+
+metrics = {
+    "timestamp": datetime.now().isoformat(),
+    "image_size": IMG_SIZE,
+    "hog_params": {
+        "orientations": 9,
+        "pixels_per_cell": [8, 8],
+        "cells_per_block": [2, 2],
+        "block_norm": "L2-Hys"
+    },
+    "train_size": len(X_train),
+    "val_size": len(X_val),
+    "accuracy": accuracy_score(y_val, y_pred),
+    "classification_report": classification_report(
+        y_val, y_pred, target_names=["Cat", "Dog"], output_dict=True
+    )
+}
+
+with open("metrics.json", "w") as f:
+    json.dump(metrics, f, indent=4)
+
+print("Metrics saved to metrics.json")
+
 def predict_image(path):
     img = cv2.imread(path)
     img = cv2.resize(img, (IMG_SIZE, IMG_SIZE))
