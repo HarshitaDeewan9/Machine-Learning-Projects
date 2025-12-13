@@ -23,4 +23,4 @@ features and a Linear Support Vector Machine (SVM).
 - Train-validation split: 80/20 (stratified)
 
 ## Results
-Detailed metrics are available in `metrics.json`.
+Detailed metrics will be available in `metrics.json` after training.
